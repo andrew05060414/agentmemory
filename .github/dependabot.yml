@@ -3,8 +3,7 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: Etc/UTC
     open-pull-requests-limit: 10
@@ -15,16 +14,15 @@ updates:
       prefix: deps
       include: scope
     groups:
-      minor-and-patch:
-        update-types:
-          - minor
-          - patch
+      monthly-minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
 
   - package-ecosystem: npm
     directory: /website
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: Etc/UTC
     open-pull-requests-limit: 10
@@ -36,16 +34,15 @@ updates:
       prefix: deps(website)
       include: scope
     groups:
-      minor-and-patch:
-        update-types:
-          - minor
-          - patch
+      monthly-minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
 
   - package-ecosystem: npm
     directory: /integrations/openclaw
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: Etc/UTC
     open-pull-requests-limit: 5
@@ -56,12 +53,16 @@ updates:
     commit-message:
       prefix: deps(openclaw)
       include: scope
+    groups:
+      monthly-minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
 
   - package-ecosystem: npm
     directory: /integrations/pi
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: Etc/UTC
     open-pull-requests-limit: 5
@@ -72,12 +73,16 @@ updates:
     commit-message:
       prefix: deps(pi)
       include: scope
+    groups:
+      monthly-minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
 
   - package-ecosystem: npm
     directory: /integrations/filesystem-watcher
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: Etc/UTC
     open-pull-requests-limit: 5
@@ -88,12 +93,16 @@ updates:
     commit-message:
       prefix: deps(fs-watcher)
       include: scope
+    groups:
+      monthly-minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: Etc/UTC
     open-pull-requests-limit: 5
@@ -104,7 +113,7 @@ updates:
       prefix: ci(deps)
       include: scope
     groups:
-      minor-and-patch:
-        update-types:
-          - minor
-          - patch
+      monthly-minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
